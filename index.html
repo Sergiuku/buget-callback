@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BugetTracker — Conectare Bancă</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1117; color: #fff;
+           display: grid; place-items: center; min-height: 100vh; margin: 0; text-align: center; }
+    a { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 10px;
+        background: #10b981; color: #06281e; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>Autorizare finalizată</h2>
+    <p id="status">Te redirecționăm în BugetTracker...</p>
+    <a id="open-app" href="#">Deschide BugetTracker</a>
+  </div>
+  <script>
+    const target = "bugettracker://enablebanking/callback" + window.location.search;
+    document.getElementById("open-app").href = target;
+    if (!window.location.search) {
+      document.getElementById("status").textContent = "Lipsește codul de autorizare din URL.";
+    } else {
+      window.location.replace(target);
+    }
+  </script>
+</body>
+</html>
